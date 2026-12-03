@@ -1,0 +1,23 @@
+{
+  "name": "bcomwalaengineer",
+  "version": "1.0.0",
+  "description": "",
+  "main": "Practice.js",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0",
+    "allure": "^3.33.0",
+    "allure-playwright": "^3.15.0"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.9",
+    "playwright": "^1.64.1"
+  }
+}
