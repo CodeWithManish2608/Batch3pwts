@@ -1,44 +1,44 @@
-import{test}from '../fixtures/auth'
+import{testcase}from '../fixtures/auth'
 import{dd}from '../pages/dragNdrop'
 
-test.describe('validation of dd & alerts', () => {
-test('validation of dd', async({page,auth})=>{
+testcase.describe('validation of dd & alerts', () => {
+testcase('validation of dd', async({auth})=>{
 
-    const x = new dd(page)
+    const x = new dd(auth)
 
     await x.drgNdrp()
 
 })
 
-test('Alerts Handling', async ({ page, auth }) => {
+testcase('Alerts Handling', async ({ auth }) => {
 
-    await page.getByTestId('nav-advanced-elements').click();
+    await auth.getByTestId('nav-advanced-elements').click();
 
     //Simple Alert Event registration
-    page.once('dialog', async (a)=>{
+    auth.once('dialog', async (a)=>{
         console.log(a.type())
         console.log(a.message())
         a.accept()
     })
     //Action
-    await page.getByLabel('Simple Alert').click();
+    await auth.getByLabel('Simple Alert').click();
 
    // Confirmation Alert Event registration
-    page.once('dialog', async (a)=>{
+    auth.once('dialog', async (a)=>{
         console.log(a.type())
         console.log(a.message())
         a.dismiss()
     })    
-    await page.locator('#confirm-alert-btn').click();
+    await auth.locator('#confirm-alert-btn').click();
 
     //Prompt Alert
-    page.once('dialog', async (a)=>{
+    auth.once('dialog', async (a)=>{
         console.log(a.type())
         console.log(a.message())
-        await page.waitForTimeout(2000)
+        await auth.waitForTimeout(2000)
         a.accept('Manish')
     }) 
-    await page.getByTestId('prompt-alert-btn').click();
+    await auth.getByTestId('prompt-alert-btn').click();
 });
 
 });

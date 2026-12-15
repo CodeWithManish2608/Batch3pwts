@@ -1,8 +1,8 @@
-import {test}from '../fixtures/auth'
+import {testcase}from '../fixtures/auth'
 
 
-test('validation for webApp Page', async ({ page, auth }) => {
-    test.setTimeout(60000); // Set the timeout to 60 seconds
+testcase('validation for webApp Page', async ({ page, auth }) => {
+    testcase.setTimeout(60000); // Set the timeout to 60 seconds
    
     await page.getByTestId('nav-advanced-elements').click();
 
